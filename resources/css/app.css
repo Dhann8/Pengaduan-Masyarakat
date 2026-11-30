@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../**/*.{js,jsx,ts,tsx,blade.php}';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Cyber Obsidian Black & Neon Mint Dashboard Dark Palette (Signal Dashboard) */
+  html.dark, .dark {
+    --color-gray-950: #060907; /* Deepest background */
+    --color-gray-900: #0b110e; /* Card & container panels */
+    --color-gray-850: #0e1612;
+    --color-gray-800: #121c17; /* Card inner, hover, table headers */
+    --color-gray-750: #16241d;
+    --color-gray-700: #1b2a21; /* Borders */
+    --color-gray-650: #22352a;
+    --color-gray-600: #293f33; /* Secondary borders */
+    --color-gray-500: #496355; /* Section labels */
+    --color-gray-400: #6d8a7a; /* Subtext */
+    --color-gray-300: #9cb5a7; /* Secondary text */
+    --color-gray-200: #d1ded6;
+    --color-gray-100: #f0fdf4; /* Bright crisp text */
+
+    /* Neon Emerald & Mint Green Primary Accents */
+    --color-blue-600: #00e599;
+    --color-blue-500: #00f59b;
+    --color-blue-400: #38efaa;
+    --color-blue-300: #6ee7b7;
+    --color-blue-700: #00c984;
+    --color-blue-800: #074a2d;
+    --color-blue-900: #083321;
+    --color-blue-950: #051a10;
+
+    background-color: #060907;
+    color: #f0fdf4;
+  }
+
+  html.dark body,
+  .dark body {
+    background-color: #060907;
+    color: #f0fdf4;
+  }
+}
+
+/* Custom Soft Utility Classes */
+.soft-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.soft-shadow {
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+}
+
+.soft-shadow-hover:hover {
+  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.08), 0 6px 16px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* Smooth Tab Transition Animation */
+@keyframes tabFadeSlide {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.tab-transition {
+  animation: tabFadeSlide 0.18s ease-out both;
+}
+
+/* Smooth Modal Backdrop & Panel Animations */
+@keyframes modalBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropFade 0.18s ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Production Loading Animations (Top Progress Bar, Dual-Ring Orbit, Shimmer Skeleton) */
+@keyframes topBarSweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.35);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulseHalo {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.loading-top-bar {
+  animation: topBarSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.loading-orbit-cw {
+  animation: orbitSpin 1.15s linear infinite;
+}
+
+.loading-orbit-ccw {
+  animation: orbitSpinReverse 1.65s linear infinite;
+}
+
+.loading-halo {
+  animation: pulseHalo 1.8s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.45s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #121c17 25%, #1b2a21 50%, #121c17 75%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.45s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-top-bar,
+  .loading-orbit-cw,
+  .loading-orbit-ccw,
+  .loading-halo,
+  .skeleton-shimmer {
+    animation-duration: 3s;
+  }
+}
+
+/* Custom Leaflet Styling */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #e2e8f0;
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  padding: 0;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.leaflet-popup-tip-container {
+  margin-top: -1px;
+}
